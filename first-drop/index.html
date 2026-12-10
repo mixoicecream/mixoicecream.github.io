@@ -183,11 +183,13 @@ a { color: inherit; }
 
 /* ───────── Delivery Mixo ───────── */
 .delivery { display: grid; gap: 2.5rem; padding: 2rem var(--margen) 6rem; align-items: center; max-width: 76rem; margin: 0 auto; }
-.delivery__foto { position: relative; overflow: hidden; aspect-ratio: 4/5; }
-.delivery__foto img { width: 100%; height: 115%; object-fit: cover; will-change: transform; }
+.delivery__foto { position: relative; max-width: 30rem; margin: 0 auto; }
+.delivery__foto img { width: 100%; height: auto;
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 48%, #000 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse 50% 50% at 50% 48%, #000 55%, transparent 100%); }
 .delivery__texto { text-align: center; }
 .delivery__texto .caps { margin: 0 0 1rem; font-size: .875rem; color: var(--oro-claro); }
-.delivery__texto h2 { font-size: clamp(2.75rem, 11vw, 4.5rem); }
+.delivery__texto h2 { font-size: clamp(2.75rem, 11vw, 4.5rem); text-wrap: balance; }
 .delivery__texto p { margin: 1.5rem auto 0; max-width: 30ch; font-size: 1.1875rem; line-height: 1.65; }
 .delivery__texto p + p { margin-top: 1rem; }
 .delivery__texto .firma { font-style: italic; color: var(--oro-claro); }
@@ -313,12 +315,10 @@ a { color: inherit; }
   </div>
 
   <section class="delivery" aria-labelledby="t-delivery">
-    <div class="delivery__foto aparece"><img src="../media/drop-bolsa-detalle.jpg" width="1400" height="1738" alt="Detalle de la bolsa Mixo, con el sello en relieve y las letras en plata" loading="lazy" data-parallax-img></div>
+    <div class="delivery__foto aparece"><img src="../media/drop-bolsa-detalle.jpg" width="1400" height="1738" alt="Detalle de la bolsa Mixo, con el sello en relieve y las letras en plata" loading="lazy"></div>
     <div class="delivery__texto">
       <p class="caps aparece">Delivery Mixo</p>
-      <h2 class="script aparece" id="t-delivery">Te lo llevamos nosotros</h2>
-      <p class="aparece">Cada drop se prepara por encargo y lo entregamos en mano, para que llegue como sale de la barra.</p>
-      <p class="firma aparece">Guada y Bauti</p>
+      <h2 class="script aparece" id="t-delivery">Te lo llevamos a tu casa</h2>
     </div>
   </section>
 
@@ -342,7 +342,7 @@ a { color: inherit; }
   <section class="cierre" aria-labelledby="t-cierre">
     <h2 class="script aparece" id="t-cierre">El primero de muchos</h2>
     <p class="cierre__texto aparece">Y si lo querés en tu evento, la barra de Mixo va con vos.</p>
-    <a class="boton aparece" href="../">Mixo para tu evento</a>
+    <a class="boton aparece" href="../#contacto">Mixo para tu evento</a>
     <footer class="pie">
       <img src="../media/isologo.png" width="611" height="700" alt="Isologo de Mixo">
       <p>Helados de autor infusionados. 5% Vol.<br>Exclusivo para mayores de 18 años.</p>

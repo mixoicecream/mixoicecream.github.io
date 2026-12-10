@@ -618,6 +618,18 @@ a { color: inherit; }
   .teaser__bajada { margin-left: 0; }
 }
 
+@media (max-width: 899px) {
+  /* En celu el drop va como una franja de texto, sin foto, para no cargar después de la galería */
+  .teaser { display: block; margin: 0 var(--margen); padding: 3.25rem 0 3.5rem; border: 0; text-align: center; }
+  .teaser::before, .teaser::after { content: ""; display: block; width: 3.5rem; height: 1px; margin: 0 auto; background: var(--oro); opacity: .7; }
+  .teaser::after { margin-top: 2.75rem; }
+  .teaser__foto { display: none; }
+  .teaser__texto { margin: 2.5rem 0 0; padding: 0; }
+  .teaser h2 { font-size: 3.25rem; }
+  .teaser__bajada { font-size: 1.0625rem; color: var(--crema-suave); }
+  .teaser .boton { margin-top: 1.5rem; padding: .8rem 1.4rem; font-size: 1rem; }
+}
+
 /* ───────── Acceso fijo ───────── */
 .fijo {
   position: fixed; z-index: 20;

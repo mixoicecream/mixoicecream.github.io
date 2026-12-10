@@ -111,72 +111,35 @@ a { color: inherit; }
   .indicador { margin-left: 0; }
 }
 
-/* ───────── El drop: los frascos se encienden de a uno ───────── */
-.drop { position: relative; height: 380svh; }
-.drop__escena {
-  position: sticky; top: 0; height: 100svh; overflow: hidden;
-  display: grid; grid-template-rows: auto auto auto auto; align-content: center; row-gap: 2rem; justify-items: center;
-  padding: 4.5rem var(--margen) 3rem; text-align: center;
-}
-.drop__escena::before {
-  content: ""; position: absolute; inset: 0; z-index: 0;
-  background: radial-gradient(ellipse 60% 45% at 50% 62%, rgba(194,158,98,.12), rgba(20,20,20,0) 70%);
-}
-.drop__titulo { position: relative; z-index: 1; }
+/* ───────── Qué trae cada frasco ───────── */
+.drop { padding: 5.5rem var(--margen) 4rem; text-align: center; }
 .drop__titulo .caps { margin: 0 0 .75rem; font-size: .875rem; color: var(--oro-claro); }
 .drop__titulo h2 { font-size: clamp(2.75rem, 11vw, 4.75rem); }
-/* Escena real: la foto de producto a oscuras y una luz que va encendiendo cada frasco */
-.escenario {
-  /* Ventana sobre la foto: muestra la franja de los frascos (x 12–88 %, y 36–96 %) más grande */
-  --vx: .76; --vy: .60; --ox: .12; --oy: .36;
-  position: relative; z-index: 1; align-self: center; overflow: hidden;
-  width: min(100%, 76rem, calc((100svh - 26rem) * 1.9));
-  aspect-ratio: 1.9;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent), linear-gradient(180deg, transparent, #000 12%, #000 90%, transparent);
+.foto-frascos {
+  position: relative; margin: 2.5rem auto 0; max-width: 72rem; overflow: hidden; aspect-ratio: 1.9;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent), linear-gradient(180deg, transparent, #000 10%, #000 90%, transparent);
   -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent), linear-gradient(180deg, transparent, #000 12%, #000 90%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent), linear-gradient(180deg, transparent, #000 10%, #000 90%, transparent);
   mask-composite: intersect;
 }
-.escenario__lienzo {
-  position: absolute; width: calc(100% / var(--vx)); height: calc(100% / var(--vy));
-  left: 0; top: 0; transform: translate(calc(var(--ox) * -100%), calc(var(--oy) * -100%));
+/* recorte sobre la foto: x 12–88 %, y 36–96 % */
+.foto-frascos img { position: absolute; width: calc(100% / .76); height: calc(100% / .60); max-width: none; left: 0; top: 0; transform: translate(-12%, -36%); }
+.frascos { list-style: none; margin: 1.75rem auto 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 1rem; max-width: 30rem; }
+@media (max-width: 899px) {
+  .frascos h3 { font-size: 1rem !important; }
+  .frascos .destilado { font-size: .875rem; }
+  .frascos .lleva { font-size: .875rem; }
 }
-.escenario__lienzo img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; display: block; }
-.escenario__base { filter: brightness(.16) saturate(.7); transition: filter 1.6s ease; }
-.luz { opacity: 0; transition: opacity 1.1s cubic-bezier(.3,.6,.2,1); }
-.luz--1 { -webkit-mask-image: radial-gradient(ellipse 10.5% 21% at 24.9% 72%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 10.5% 21% at 24.9% 72%, #000 62%, transparent 100%); }
-.luz--2 { -webkit-mask-image: radial-gradient(ellipse 10.5% 21% at 41.6% 72%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 10.5% 21% at 41.6% 72%, #000 62%, transparent 100%); }
-.luz--3 { -webkit-mask-image: radial-gradient(ellipse 10.5% 21% at 58.6% 72%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 10.5% 21% at 58.6% 72%, #000 62%, transparent 100%); }
-.luz--4 { -webkit-mask-image: radial-gradient(ellipse 10.5% 21% at 74.9% 72%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 10.5% 21% at 74.9% 72%, #000 62%, transparent 100%); }
-.luz.encendida { opacity: .62; }
-.luz.activa { opacity: 1; }
-.escenario.todo .escenario__base { filter: none; }
-.escenario.todo .luz { opacity: 0; }
-.sin-js .escenario__base, .estatico .escenario__base { filter: none; }
-@media (max-width: 599px) {
-  /* En celu la cámara se acerca y va pasando de frasco en frasco */
-  .escenario { --vx: .40; --vy: .42; --ox: .049; --oy: .52; aspect-ratio: 1.43; width: 100vw; margin: 0 calc(50% - 50vw); justify-self: center;
-    -webkit-mask-image: linear-gradient(180deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(180deg, transparent, #000 8%, #000 92%, transparent); }
-  .escenario__lienzo { transition: transform 1.3s cubic-bezier(.6,0,.2,1), width 1.3s cubic-bezier(.6,0,.2,1), height 1.3s cubic-bezier(.6,0,.2,1); }
-  .escenario[data-paso="1"] { --ox: .216; }
-  .escenario[data-paso="2"] { --ox: .386; }
-  .escenario[data-paso="3"] { --ox: .549; }
-  .escenario[data-paso="4"], .estatico .escenario, .sin-js .escenario { --vx: .74; --vy: .776; --ox: .13; --oy: .2; }
-}
-.drop__leyenda { position: relative; z-index: 1; min-height: 4.5rem; width: 100%; max-width: 30rem; }
-.leyenda { position: absolute; inset: 0 0 auto; }
-.leyenda h3 { margin: 0; font-family: var(--caps); font-weight: 500; font-size: 1.5rem; letter-spacing: .08em; color: var(--crema); }
-.leyenda .destilado { margin: .25rem 0 0; font-style: italic; color: var(--oro-claro); }
-.leyenda .detalle { margin: .5rem auto 0; max-width: 30ch; font-size: 1rem; line-height: 1.6; color: var(--crema-suave); }
-.js .leyenda { opacity: 0; transform: translateY(14px); transition: opacity .7s var(--curva), transform .7s var(--curva); }
-.js .leyenda.activa { opacity: 1; transform: none; transition-delay: .55s; }
-.contador { position: relative; z-index: 1; margin: -1.25rem 0 0; font-family: var(--caps); font-size: .9375rem; letter-spacing: .2em; color: var(--oro); }
-.sin-js .drop, .estatico .drop { height: auto; }
-.sin-js .drop__escena, .estatico .drop__escena { position: relative; height: auto; }
-.sin-js .drop__leyenda, .estatico .drop__leyenda, .sin-js .contador, .estatico .contador { display: none; }
+.frascos li { display: grid; gap: .3rem; align-content: start; }
+.frascos h3 { margin: 0; font-family: var(--caps); font-weight: 500; font-size: 1.25rem; letter-spacing: .08em; line-height: 1.25; color: var(--crema); }
+.frascos .destilado { margin: 0; font-style: italic; color: var(--oro-claro); }
+.frascos .lleva { margin: .2rem auto 0; max-width: 26ch; font-size: 1rem; line-height: 1.55; color: var(--crema-suave); }
+.drop__total { margin: 2.75rem auto 0; font-family: var(--caps); font-weight: 500; font-size: 1rem; letter-spacing: .16em; text-transform: uppercase; color: var(--oro); }
 @media (min-width: 900px) {
-  .drop__escena { padding-top: 5rem; }
-  .leyenda h3 { font-size: 1.75rem; }
+  .drop { padding-top: 6.5rem; }
+  /* cada texto queda debajo de su frasco */
+  .frascos { max-width: calc(72rem * .868); width: 86.8%; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: .5rem; }
+  .frascos h3 { font-size: 1.125rem; min-height: 2.5em; display: flex; align-items: flex-end; justify-content: center; }
 }
 
 /* ───────── Detalle ───────── */
@@ -272,44 +235,36 @@ a { color: inherit; }
   </header>
 
   <section class="drop" id="drop" aria-labelledby="t-drop">
-    <div class="drop__escena">
-      <div class="drop__titulo">
-        <p class="caps">Lo que trae el drop</p>
-        <h2 class="script" id="t-drop">Uno por cada clásico</h2>
-      </div>
-
-      <div class="escenario" id="escenario"><div class="escenario__lienzo">
-        <img class="escenario__base" src="../media/drop-familia.jpg" width="1535" height="1024" alt="Los cuatro frascos del First Drop delante de la Bolsa Mixo: Chocolate Old Fashioned, Dulce de Leche Reserve, Lemon Pie Gimlet y Berry Martini">
-        <img class="luz luz--1" src="../media/drop-familia.jpg" alt="" aria-hidden="true">
-        <img class="luz luz--2" src="../media/drop-familia.jpg" alt="" aria-hidden="true">
-        <img class="luz luz--3" src="../media/drop-familia.jpg" alt="" aria-hidden="true">
-        <img class="luz luz--4" src="../media/drop-familia.jpg" alt="" aria-hidden="true">
-      </div></div>
-
-      <div class="drop__leyenda" aria-live="polite">
-        <div class="leyenda">
-          <h3>Chocolate Old Fashioned</h3>
-          <p class="destilado">Whisky Ice Cream</p>
-        </div>
-        <div class="leyenda">
-          <h3>Dulce de Leche Reserve</h3>
-          <p class="destilado">Ron Ice Cream</p>
-        </div>
-        <div class="leyenda">
-          <h3>Lemon Pie Gimlet</h3>
-          <p class="destilado">Gin Ice Cream</p>
-        </div>
-        <div class="leyenda">
-          <h3>Berry Martini</h3>
-          <p class="destilado">Vodka Ice Cream</p>
-        </div>
-        <div class="leyenda">
-          <h3>La Bolsa Mixo</h3>
-          <p class="destilado">¼ kg de cada sabor · Un kilo de Mixo</p>
-        </div>
-      </div>
-      <p class="contador" aria-hidden="true"><span id="contador">01</span> / 04</p>
+    <div class="drop__titulo">
+      <p class="caps aparece">Qué trae cada frasco</p>
+      <h2 class="script aparece" id="t-drop">Uno por cada clásico</h2>
     </div>
+    <div class="foto-frascos aparece">
+      <img src="../media/drop-familia.jpg" width="1535" height="1024" alt="Los cuatro frascos del First Drop delante de la Bolsa Mixo" loading="lazy">
+    </div>
+    <ul class="frascos">
+      <li class="aparece">
+        <h3>Chocolate Old Fashioned</h3>
+        <p class="destilado">Whisky Ice Cream · ¼ kg</p>
+        <p class="lleva">Helado de chocolate amargo infusionado con whisky, con crocante de maní y almendras.</p>
+      </li>
+      <li class="aparece">
+        <h3>Dulce de Leche Reserve</h3>
+        <p class="destilado">Ron Ice Cream · ¼ kg</p>
+        <p class="lleva">Helado de dulce de leche artesanal infusionado con ron.</p>
+      </li>
+      <li class="aparece">
+        <h3>Lemon Pie Gimlet</h3>
+        <p class="destilado">Gin Ice Cream · ¼ kg</p>
+        <p class="lleva">Helado cremoso de limón infusionado con gin.</p>
+      </li>
+      <li class="aparece">
+        <h3>Berry Martini</h3>
+        <p class="destilado">Vodka Ice Cream · ¼ kg</p>
+        <p class="lleva">Helado de americana infusionado con vodka, con frutos rojos.</p>
+      </li>
+    </ul>
+    <p class="drop__total aparece">Un kilo de Mixo · 5% Vol.</p>
   </section>
 
   <section class="pedido marco-mixo" id="pedido" aria-labelledby="t-pedido">
@@ -362,29 +317,6 @@ a { color: inherit; }
     aparece.forEach(function (el) { ioA.observe(el); });
   } else { aparece.forEach(function (el) { el.classList.add('visto'); }); }
 
-  /* ── El drop: la luz va encendiendo cada frasco a medida que bajás ── */
-  var drop = document.getElementById('drop');
-  var escenario = document.getElementById('escenario');
-  var luces = drop.querySelectorAll('.luz');
-  var leyendas = drop.querySelectorAll('.leyenda');
-  var contador = document.getElementById('contador');
-  if (reduce) { document.documentElement.classList.add('estatico'); escenario.classList.add('todo'); }
-  var actual = -2;
-  function pasoDrop() {
-    var r = drop.getBoundingClientRect();
-    var recorrido = drop.offsetHeight - window.innerHeight;
-    var p = Math.min(Math.max(-r.top / recorrido, 0), 1);
-    var n = r.top > window.innerHeight * 0.35 ? -1 : Math.min(4, Math.floor(p * 5.2));
-    if (n === actual) return;
-    actual = n;
-    luces.forEach(function (l, i) { l.classList.toggle('encendida', i < n); l.classList.toggle('activa', i === n); });
-    escenario.classList.toggle('todo', n === 4);
-    escenario.setAttribute('data-paso', Math.max(n, 0));
-    leyendas.forEach(function (l, i) { l.classList.toggle('activa', i === n); });
-    contador.parentNode.style.visibility = n === 4 ? 'hidden' : '';
-    if (n >= 0 && n < 4) contador.textContent = '0' + (n + 1);
-  }
-
   /* ── Parallax suave en fotos ── */
   var fotos = document.querySelectorAll('[data-parallax-img]');
   function paralaje() {
@@ -404,16 +336,16 @@ a { color: inherit; }
   if ('IntersectionObserver' in window) {
     var vis = {};
     var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { vis[e.target === apertura ? 'a' : e.target === drop ? 'd' : 'p'] = e.isIntersecting; });
-      fijo.classList.toggle('fijo--visible', !vis.a && !vis.p && !vis.d);
+      es.forEach(function (e) { vis[e.target === apertura ? 'a' : 'p'] = e.isIntersecting; });
+      fijo.classList.toggle('fijo--visible', !vis.a && !vis.p);
     }, { threshold: 0.02 });
-    io.observe(apertura); io.observe(pedido); io.observe(drop);
+    io.observe(apertura); io.observe(pedido);
   }
 
   var pendiente = false;
   function alScroll() {
     if (pendiente) return; pendiente = true;
-    requestAnimationFrame(function () { pendiente = false; if (!reduce) { pasoDrop(); paralaje(); } });
+    requestAnimationFrame(function () { pendiente = false; if (!reduce) { paralaje(); } });
   }
   window.addEventListener('scroll', alScroll, { passive: true });
   window.addEventListener('resize', alScroll);

@@ -189,32 +189,26 @@ a { color: inherit; }
 }
 @media (min-width: 900px) { .detalle-foto p { font-size: 1.625rem; } }
 
-/* ───────── Delivery Mixo ───────── */
-.delivery { display: grid; gap: 2.5rem; padding: 2rem var(--margen) 6rem; align-items: center; max-width: 76rem; margin: 0 auto; }
-.delivery__foto { position: relative; max-width: 30rem; margin: 0 auto; }
-.delivery__foto img { width: 100%; height: auto;
+/* ───────── Pedido ───────── */
+.pedido { --marco-inset: 12px; position: relative; padding: 5rem var(--margen) 4.5rem; }
+.pedido__grilla { position: relative; z-index: 3; display: grid; gap: 1rem; max-width: 68rem; margin: 0 auto; align-items: center; text-align: center; }
+.pedido__foto { max-width: 24rem; margin: 0 auto; }
+.pedido__foto img { width: 100%; height: auto;
   -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 48%, #000 55%, transparent 100%);
   mask-image: radial-gradient(ellipse 50% 50% at 50% 48%, #000 55%, transparent 100%); }
-.delivery__texto { text-align: center; }
-.delivery__texto .caps { margin: 0 0 1rem; font-size: .875rem; color: var(--oro-claro); }
-.delivery__texto h2 { font-size: clamp(2.75rem, 11vw, 4.5rem); text-wrap: balance; }
-.delivery__texto p { margin: 1.5rem auto 0; max-width: 30ch; font-size: 1.1875rem; line-height: 1.65; }
-.delivery__texto p + p { margin-top: 1rem; }
-.delivery__texto .firma { font-style: italic; color: var(--oro-claro); }
-@media (min-width: 900px) {
-  .delivery { grid-template-columns: 5fr 6fr; gap: 5rem; }
-  .delivery__texto { text-align: left; }
-  .delivery__texto p { margin-left: 0; }
-}
-
-/* ───────── Pedido ───────── */
-.pedido { --marco-inset: 12px; position: relative; padding: 6rem var(--margen) 5rem; text-align: center; overflow: hidden; }
-.pedido__fondo { position: absolute; inset: 0; }
-.pedido__fondo img { width: 100%; height: 100%; object-fit: cover; opacity: .28; }
-.pedido__fondo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, var(--negro) 0%, rgba(20,20,20,.75) 40%, rgba(20,20,20,.75) 70%, var(--negro) 100%); }
-.pedido__caja { position: relative; z-index: 3; max-width: 34rem; margin: 0 auto; }
+.pedido__etiqueta { margin: 0 0 .75rem; font-size: .875rem; color: var(--oro-claro); }
 .pedido h2 { font-size: clamp(2.75rem, 11vw, 4.5rem); }
-.pedido__bajada { margin: 1rem auto 0; max-width: 26ch; font-size: 1.25rem; line-height: 1.5; }
+.pedido__texto { margin: 1.25rem auto 0; max-width: 30ch; font-size: 1.1875rem; line-height: 1.6; }
+.pedido__precio { margin: 1.25rem 0 0; font-family: var(--caps); font-weight: 500; font-size: 2rem; letter-spacing: .06em; }
+.pedido__envio { margin: .25rem 0 0; font-style: italic; color: var(--oro-claro); }
+.pedido .acciones { margin: 2rem auto 0; }
+@media (min-width: 900px) {
+  .pedido { --marco-inset: 18px; padding: 6rem var(--margen); }
+  .pedido__grilla { grid-template-columns: 5fr 6fr; gap: 4rem; text-align: left; }
+  .pedido__foto { max-width: none; }
+  .pedido__texto { margin-left: 0; }
+  .pedido .acciones { margin-left: 0; }
+}
 .acciones { display: grid; gap: .875rem; margin: 1.75rem auto 0; max-width: 20rem; }
 .boton {
   display: block; padding: 1.05rem 1.5rem; border: 1px solid var(--oro);
@@ -272,7 +266,7 @@ a { color: inherit; }
     <div class="apertura__texto">
       <p class="apertura__numero caps entrada">Drop 01 · Edición limitada</p>
       <h1 class="script entrada">The First Drop</h1>
-      <p class="apertura__bajada entrada">Los cuatro cócteles de Mixo, en un kilo para llevar a casa.</p>
+      <p class="apertura__bajada entrada">¼ kg de cada uno de los cuatro sabores de nuestra carta, en una bolsa exclusiva.</p>
       <span class="indicador" aria-hidden="true"></span>
     </div>
   </header>
@@ -311,34 +305,26 @@ a { color: inherit; }
         </div>
         <div class="leyenda">
           <h3>La Bolsa Mixo</h3>
-          <p class="destilado">Un kilo de Mixo</p>
+          <p class="destilado">¼ kg de cada sabor · Un kilo de Mixo</p>
         </div>
       </div>
       <p class="contador" aria-hidden="true"><span id="contador">01</span> / 04</p>
     </div>
   </section>
 
-  <section class="delivery" aria-labelledby="t-delivery">
-    <div class="delivery__foto aparece"><img src="../media/drop-bolsa-detalle.jpg" width="1400" height="1738" alt="Detalle de la bolsa Mixo, con el sello en relieve y las letras en plata" loading="lazy"></div>
-    <div class="delivery__texto">
-      <p class="caps aparece">Delivery Mixo</p>
-      <h2 class="script aparece" id="t-delivery">Te lo llevamos a tu casa</h2>
-    </div>
-  </section>
-
   <section class="pedido marco-mixo" id="pedido" aria-labelledby="t-pedido">
-    <div class="pedido__fondo"><img src="../media/drop-familia.jpg" alt="" loading="lazy"></div>
-    <div class="pedido__caja">
-      <h2 class="script" id="t-pedido">Pedí tu drop</h2>
-      <div class="producto">
-        <img class="producto__foto" src="../media/drop-familia.jpg" width="1535" height="1024" alt="Bolsa Mixo con los cuatro frascos del First Drop" loading="lazy">
-        <h3>La Bolsa Mixo</h3>
-        <p>Un cuarto kilo de cada uno de los cuatro sabores de la carta. Un kilo de Mixo, en su bolsa negra.</p>
-        <p class="producto__precio">$ 62.500</p>
-      </div>
-      <div class="acciones">
-        <a class="boton boton--lleno" data-tienda href="https://sucuchito.app/mixoicecream" target="_blank" rel="noopener">Pedir mi drop</a>
-        <a class="boton" href="https://wa.me/5493416054211?text=Hola%20Mixo%2C%20tengo%20una%20consulta%20por%20The%20First%20Drop." target="_blank" rel="noopener">Consultas por WhatsApp</a>
+    <div class="pedido__grilla">
+      <div class="pedido__foto"><img src="../media/drop-bolsa-detalle.jpg" width="1400" height="1738" alt="Bolsa Mixo con el sello en relieve y las letras en plata" loading="lazy"></div>
+      <div class="pedido__info">
+        <p class="caps pedido__etiqueta">Drop 01</p>
+        <h2 class="script" id="t-pedido">The First Drop</h2>
+        <p class="pedido__texto">Una bolsa exclusiva con ¼ kg de cada uno de los cuatro sabores de nuestra carta. Un kilo de Mixo.</p>
+        <p class="pedido__precio">$ 62.500</p>
+        <p class="pedido__envio">Te lo llevamos a tu casa.</p>
+        <div class="acciones">
+          <a class="boton boton--lleno" data-tienda href="https://sucuchito.app/mixoicecream" target="_blank" rel="noopener">Pedir mi drop</a>
+          <a class="boton" href="https://wa.me/5493416054211?text=Hola%20Mixo%2C%20tengo%20una%20consulta%20por%20The%20First%20Drop." target="_blank" rel="noopener">Consultas por WhatsApp</a>
+        </div>
       </div>
     </div>
   </section>

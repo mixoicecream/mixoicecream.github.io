@@ -112,10 +112,10 @@ a { color: inherit; }
 }
 
 /* ───────── El drop: los frascos se encienden de a uno ───────── */
-.drop { position: relative; height: 520svh; }
+.drop { position: relative; height: 380svh; }
 .drop__escena {
   position: sticky; top: 0; height: 100svh; overflow: hidden;
-  display: grid; grid-template-rows: auto 1fr auto; justify-items: center;
+  display: grid; grid-template-rows: auto auto auto auto; align-content: center; row-gap: 2rem; justify-items: center;
   padding: 4.5rem var(--margen) 3rem; text-align: center;
 }
 .drop__escena::before {
@@ -163,14 +163,14 @@ a { color: inherit; }
   .escenario[data-paso="3"] { --ox: .549; }
   .escenario[data-paso="4"], .estatico .escenario, .sin-js .escenario { --vx: .74; --vy: .776; --ox: .13; --oy: .2; }
 }
-.drop__leyenda { position: relative; z-index: 1; min-height: 9.5rem; width: 100%; max-width: 30rem; }
+.drop__leyenda { position: relative; z-index: 1; min-height: 4.5rem; width: 100%; max-width: 30rem; }
 .leyenda { position: absolute; inset: 0 0 auto; }
 .leyenda h3 { margin: 0; font-family: var(--caps); font-weight: 500; font-size: 1.5rem; letter-spacing: .08em; color: var(--crema); }
 .leyenda .destilado { margin: .25rem 0 0; font-style: italic; color: var(--oro-claro); }
 .leyenda .detalle { margin: .5rem auto 0; max-width: 30ch; font-size: 1rem; line-height: 1.6; color: var(--crema-suave); }
 .js .leyenda { opacity: 0; transform: translateY(14px); transition: opacity .7s var(--curva), transform .7s var(--curva); }
 .js .leyenda.activa { opacity: 1; transform: none; transition-delay: .55s; }
-.contador { position: relative; z-index: 1; margin: 1.25rem 0 0; font-family: var(--caps); font-size: .9375rem; letter-spacing: .2em; color: var(--oro); }
+.contador { position: relative; z-index: 1; margin: -1.25rem 0 0; font-family: var(--caps); font-size: .9375rem; letter-spacing: .2em; color: var(--oro); }
 .sin-js .drop, .estatico .drop { height: auto; }
 .sin-js .drop__escena, .estatico .drop__escena { position: relative; height: auto; }
 .sin-js .drop__leyenda, .estatico .drop__leyenda, .sin-js .contador, .estatico .contador { display: none; }
@@ -296,37 +296,27 @@ a { color: inherit; }
         <div class="leyenda">
           <h3>Chocolate Old Fashioned</h3>
           <p class="destilado">Whisky Ice Cream</p>
-          <p class="detalle">Helado de chocolate amargo infusionado con whisky, con crocante de maní y almendras.</p>
         </div>
         <div class="leyenda">
           <h3>Dulce de Leche Reserve</h3>
           <p class="destilado">Ron Ice Cream</p>
-          <p class="detalle">Helado de dulce de leche artesanal infusionado con ron.</p>
         </div>
         <div class="leyenda">
           <h3>Lemon Pie Gimlet</h3>
           <p class="destilado">Gin Ice Cream</p>
-          <p class="detalle">Helado cremoso de limón infusionado con gin.</p>
         </div>
         <div class="leyenda">
           <h3>Berry Martini</h3>
           <p class="destilado">Vodka Ice Cream</p>
-          <p class="detalle">Helado de americana infusionado con vodka, con frutos rojos.</p>
         </div>
         <div class="leyenda">
           <h3>La Bolsa Mixo</h3>
-          <p class="destilado">Los cuatro, juntos</p>
-          <p class="detalle">Un cuarto kilo de cada sabor. Un kilo de Mixo.</p>
+          <p class="destilado">Un kilo de Mixo</p>
         </div>
       </div>
       <p class="contador" aria-hidden="true"><span id="contador">01</span> / 04</p>
     </div>
   </section>
-
-  <div class="detalle-foto">
-    <img src="../media/drop-frasco-detalle.jpg" width="1535" height="1024" alt="Detalle del frasco de Berry Martini con la tapa de madera" loading="lazy" data-parallax-img>
-    <p class="aparece">Cada frasco guarda un clásico de la barra, infusionado con su propio destilado.</p>
-  </div>
 
   <section class="delivery" aria-labelledby="t-delivery">
     <div class="delivery__foto aparece"><img src="../media/drop-bolsa-detalle.jpg" width="1400" height="1738" alt="Detalle de la bolsa Mixo, con el sello en relieve y las letras en plata" loading="lazy"></div>

@@ -557,6 +557,39 @@ a { color: inherit; }
 .consulta + .acciones { margin-top: 1.5rem; }
 @media (min-width: 900px) { .contacto { --marco-inset: 18px; } }
 
+.portada__drop {
+  position: absolute; z-index: 4; top: max(1.6rem, calc(env(safe-area-inset-top) + 1rem)); left: 0; right: 0; margin: 0 auto; width: max-content;
+  padding: .5rem 1.1rem; border: 1px solid var(--oro);
+  font-family: var(--caps); font-weight: 500; font-size: .875rem; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap;
+  color: var(--oro); text-decoration: none; background: rgba(20,20,20,.55);
+  transition: background-color .3s ease, color .3s ease;
+}
+.portada__drop:hover { background: var(--oro); color: var(--negro); }
+.portada__texto { padding-top: max(5.5rem, calc(env(safe-area-inset-top) + 4.25rem)) !important; }
+@media (min-width: 900px) {
+  .portada__drop { top: 3.25rem; }
+  .portada__texto { padding-top: 3.25rem !important; }
+}
+
+/* ───────── Teaser del drop ───────── */
+.teaser { position: relative; display: grid; overflow: hidden; text-decoration: none; color: inherit; border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); }
+.teaser__foto { position: relative; height: 56svh; min-height: 320px; overflow: hidden; }
+.teaser__foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; transition: transform 1.6s cubic-bezier(.2,.7,.1,1); }
+.teaser__foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,20,20,.35) 0%, rgba(20,20,20,0) 40%, var(--negro) 100%); }
+.teaser:hover .teaser__foto img { transform: scale(1.04); }
+.teaser__texto { position: relative; z-index: 2; margin-top: -4.5rem; padding: 0 var(--margen) 4rem; text-align: center; }
+.teaser__numero { margin: 0 0 .75rem; font-family: var(--caps); font-weight: 500; font-size: .875rem; letter-spacing: .16em; text-transform: uppercase; color: var(--oro-claro); }
+.teaser h2 { font-size: clamp(3rem, 12vw, 5rem); }
+.teaser__bajada { margin: 1rem auto 0; max-width: 24ch; font-size: 1.1875rem; line-height: 1.5; }
+.teaser .boton { display: inline-block; margin-top: 1.75rem; }
+@media (min-width: 900px) {
+  .teaser { grid-template-columns: 7fr 5fr; align-items: center; }
+  .teaser__foto { height: 78svh; }
+  .teaser__foto::after { background: linear-gradient(270deg, var(--negro) 0%, rgba(20,20,20,0) 35%); }
+  .teaser__texto { margin: 0; padding: 0 var(--margen) 0 0; text-align: left; }
+  .teaser__bajada { margin-left: 0; }
+}
+
 /* ───────── Acceso fijo ───────── */
 .fijo {
   position: fixed; z-index: 20;
@@ -596,6 +629,7 @@ a { color: inherit; }
       </video>
     </div>
     <div class="portada__texto">
+      <a class="portada__drop entrada" href="first-drop/">The First Drop</a>
       <h1 class="logo entrada"><img src="media/logo.png" width="1400" height="633" alt="Mixo, Ice Cream Cocktails"></h1>
       <div class="portada__bajada">
         <p>Heladería de autor inspirada en la alta coctelería.</p>
@@ -771,6 +805,16 @@ a { color: inherit; }
     </div>
     </div>
   </section>
+
+  <a class="teaser" href="first-drop/" aria-labelledby="t-teaser">
+    <div class="teaser__foto"><img src="media/drop-familia.jpg" width="1535" height="1024" alt="Bolsa Mixo con los cuatro frascos del First Drop" loading="lazy"></div>
+    <div class="teaser__texto">
+      <p class="teaser__numero">Drop 01 · Edición limitada</p>
+      <h2 class="script" id="t-teaser">The First Drop</h2>
+      <p class="teaser__bajada">Los cuatro cócteles de Mixo, en un kilo para llevar a casa.</p>
+      <span class="boton">Descubrir el drop</span>
+    </div>
+  </a>
 
   <section class="contacto marco-mixo" id="contacto" aria-labelledby="t-contacto">
     <div class="contacto__fondo" data-parallax="-0.15"><img src="media/barra.jpg" alt="" loading="lazy"></div>

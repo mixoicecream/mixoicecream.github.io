@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="es" class="sin-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The First Drop | Mixo Ice Cream Cocktails</title>
+<meta name="description" content="Drop 01 de Mixo: un cuarto kilo de cada uno de los cuatro sabores de la carta, en la Bolsa Mixo. Edición limitada de diciembre.">
+<meta name="theme-color" content="#141414">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="The First Drop · Mixo">
+<meta property="og:description" content="Los cuatro cócteles de Mixo, en frascos. Edición limitada de diciembre.">
+<meta property="og:image" content="https://mixoicecream.github.io/media/drop-familia.jpg">
+<meta property="og:url" content="https://mixoicecream.github.io/first-drop/">
+
+<link rel="preload" href="../fonts/cormorant-sc-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/pinyon-script-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../media/drop-bolsa.jpg" as="image">
+
+<script>document.documentElement.classList.replace('sin-js','js');</script>
+
+<style>
+@font-face { font-family: "Altesse"; src: url("../fonts/altesse.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Mixo Script"; src: url("../fonts/pinyon-script-latin-400-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Mixo Caps"; src: url("../fonts/cormorant-sc-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Mixo Caps"; src: url("../fonts/cormorant-sc-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Mixo Serif"; src: url("../fonts/libre-baskerville-latin-400-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Mixo Serif"; src: url("../fonts/libre-baskerville-latin-400-italic.woff2") format("woff2"); font-style: italic; font-display: swap; }
+
+:root {
+  --negro: #141414;
+  --crema: #F0EEE9;
+  --crema-suave: rgba(240,238,233,.7);
+  --plata: #B5B4B0;
+  --oro: #C29E62;
+  --oro-claro: #D3B780;
+  --linea: rgba(194,158,98,.35);
+  --script: "Altesse Std", "Altesse", "Mixo Script", cursive;
+  --caps: "Copperplate", "Copperplate Gothic Light", "Mixo Caps", serif;
+  --serif: "Baskerville", "Mixo Serif", Georgia, serif;
+  --margen: clamp(1.5rem, 5vw, 5rem);
+  --curva: cubic-bezier(.2,.7,.1,1);
+  --marco-mixo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120' fill='none' stroke='%23F0EEE9' stroke-opacity='.5' stroke-width='1'%3E%3Cpath d='M24 6H96A18 18 0 0 0 114 24V96A18 18 0 0 0 96 114H24A18 18 0 0 0 6 96V24A18 18 0 0 0 24 6Z'/%3E%3Cpath d='M13 13H107V107H13Z' stroke-opacity='.3'/%3E%3C/svg%3E");
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--negro); -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--negro); color: var(--crema);
+  font-family: var(--serif); font-size: 1.0625rem; line-height: 1.75;
+  -webkit-font-smoothing: antialiased; overflow-x: clip;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--oro-claro); outline-offset: 4px; }
+::selection { background: var(--oro); color: var(--negro); }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.script { font-family: var(--script); font-weight: 400; color: var(--oro); line-height: 1; margin: 0; }
+.caps { font-family: var(--caps); font-weight: 500; letter-spacing: .14em; text-transform: uppercase; }
+.marco-mixo { position: relative; }
+.marco-mixo::before {
+  content: ""; position: absolute; inset: var(--marco-inset, 12px); z-index: 2;
+  border: 30px solid transparent; border-image: var(--marco-mixo) 30 / 30px stretch; pointer-events: none;
+}
+
+/* Aparición suave al entrar en pantalla */
+.js .aparece { opacity: 0; transform: translateY(24px); transition: opacity 1.2s var(--curva), transform 1.2s var(--curva); }
+.js .aparece.visto { opacity: 1; transform: none; }
+
+/* ───────── Barra superior ───────── */
+.volver {
+  position: absolute; z-index: 5; top: max(1.6rem, calc(env(safe-area-inset-top) + .9rem)); left: max(1.75rem, var(--margen));
+  font-family: var(--caps); font-weight: 500; font-size: .875rem; letter-spacing: .16em; text-transform: uppercase;
+  color: var(--oro-claro); text-decoration: none; padding: .5rem 0;
+}
+.volver:hover { color: var(--crema); }
+
+/* ───────── Apertura ───────── */
+.apertura {
+  --marco-inset: 10px;
+  position: relative; min-height: 100svh; overflow: hidden;
+  display: grid; grid-template-rows: 58svh auto; text-align: center;
+}
+.apertura__foto { position: relative; overflow: hidden; }
+.apertura__foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; transform: scale(1.08); }
+.js .apertura__foto img { transition: transform 3.2s var(--curva), opacity 2s ease; opacity: 0; }
+.js .listo .apertura__foto img { transform: scale(1); opacity: 1; }
+.apertura__foto::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(20,20,20,.6) 0%, rgba(20,20,20,0) 22%, rgba(20,20,20,0) 72%, var(--negro) 100%);
+}
+.apertura__texto { position: relative; z-index: 3; padding: .5rem var(--margen) 3rem; align-self: start; }
+.apertura__numero { margin: 0 0 1rem; font-size: .9375rem; color: var(--oro-claro); }
+.apertura h1 { font-size: clamp(3.75rem, 17vw, 8.5rem); }
+.apertura__bajada { margin: 1.25rem auto 0; max-width: 26ch; font-size: 1.25rem; line-height: 1.5; }
+.js .entrada { opacity: 0; filter: blur(12px); transform: translateY(10px);
+  transition: opacity 1.8s var(--curva) .6s, filter 1.8s var(--curva) .6s, transform 1.8s var(--curva) .6s; }
+.js .listo .entrada { opacity: 1; filter: none; transform: none; }
+.indicador { display: block; width: 1px; height: 3rem; margin: 2rem auto 0; background: linear-gradient(var(--oro), transparent); transform-origin: top; animation: gotear 2.4s ease-in-out infinite; }
+@keyframes gotear { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+.apertura__foto img { object-position: 50% 62%; }
+@media (min-width: 900px) {
+  .apertura { --marco-inset: 18px; grid-template-rows: none; grid-template-columns: 5fr 7fr; align-items: center; }
+  .apertura__foto { order: 2; height: 100svh; }
+  .apertura__foto img { object-position: 50% 50%; }
+  .apertura__foto::after { background: linear-gradient(90deg, var(--negro) 0%, rgba(20,20,20,0) 28%), linear-gradient(180deg, rgba(20,20,20,0) 75%, var(--negro) 100%); }
+  .apertura__texto { align-self: center; padding: 0 0 0 var(--margen); text-align: left; }
+  .apertura h1 { font-size: clamp(4.5rem, 8vw, 8rem); margin-right: -12vw; position: relative; }
+  .apertura__bajada { margin-left: 0; }
+  .indicador { margin-left: 0; }
+}
+
+/* ───────── El drop: los frascos caen de a uno ───────── */
+.drop { position: relative; height: 420svh; }
+.drop__escena {
+  position: sticky; top: 0; height: 100svh; overflow: hidden;
+  display: grid; grid-template-rows: auto 1fr auto; justify-items: center;
+  padding: 4.5rem var(--margen) 3rem; text-align: center;
+}
+.drop__escena::before {
+  content: ""; position: absolute; inset: 0; z-index: 0;
+  background: radial-gradient(ellipse 60% 45% at 50% 62%, rgba(194,158,98,.12), rgba(20,20,20,0) 70%);
+}
+.drop__titulo { position: relative; z-index: 1; }
+.drop__titulo .caps { margin: 0 0 .75rem; font-size: .875rem; color: var(--oro-claro); }
+.drop__titulo h2 { font-size: clamp(2.75rem, 11vw, 4.75rem); }
+.fila {
+  position: relative; z-index: 1; align-self: center;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(.5rem, 2.2vw, 1.75rem);
+  width: min(100%, 60rem); align-items: end;
+}
+.fila::after {
+  content: ""; position: absolute; left: -4%; right: -4%; bottom: -1px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--linea), transparent);
+}
+.frasco { margin: 0; }
+@media (max-width: 599px) {
+  .fila { grid-template-columns: repeat(2, 1fr); width: min(100%, 19rem); row-gap: 1.25rem; }
+  .fila::after { display: none; }
+}
+.frasco img { width: 100%; height: auto; filter: drop-shadow(0 18px 24px rgba(0,0,0,.6)); }
+.js .frasco img { opacity: 0; transform: translate3d(0,-85svh,0) rotate(-4deg); }
+.js .frasco.cayo img { animation: caer 1.05s cubic-bezier(.5,0,.75,0) forwards, asentar .5s ease-out 1.05s forwards; }
+.js .frasco.cayo:nth-child(even) img { --giro: 4deg; }
+@keyframes caer {
+  0%   { opacity: 1; transform: translate3d(0,-85svh,0) rotate(var(--giro,-4deg)); }
+  100% { opacity: 1; transform: translate3d(0,0,0) rotate(0); }
+}
+@keyframes asentar {
+  0% { opacity: 1; transform: translate3d(0,0,0) scaleY(.94); }
+  45% { opacity: 1; transform: translate3d(0,-10px,0) scaleY(1.02); }
+  100% { opacity: 1; transform: none; }
+}
+.js .frasco.atras img { opacity: 0 !important; transform: translate3d(0,-85svh,0) !important; animation: none !important; transition: opacity .3s ease; }
+.frasco { transform-origin: bottom center; }
+
+.drop__leyenda { position: relative; z-index: 1; min-height: 9.5rem; width: 100%; max-width: 30rem; }
+.leyenda { position: absolute; inset: 0 0 auto; }
+.leyenda h3 { margin: 0; font-family: var(--caps); font-weight: 500; font-size: 1.5rem; letter-spacing: .08em; color: var(--crema); }
+.leyenda .destilado { margin: .25rem 0 0; font-style: italic; color: var(--oro-claro); }
+.leyenda .detalle { margin: .5rem auto 0; max-width: 30ch; font-size: 1rem; line-height: 1.6; color: var(--crema-suave); }
+.js .leyenda { opacity: 0; transform: translateY(14px); transition: opacity .7s var(--curva), transform .7s var(--curva); }
+.js .leyenda.activa { opacity: 1; transform: none; transition-delay: .55s; }
+.contador { position: relative; z-index: 1; margin: 1.25rem 0 0; font-family: var(--caps); font-size: .9375rem; letter-spacing: .2em; color: var(--oro); }
+.sin-js .drop, .estatico .drop { height: auto; }
+.sin-js .drop__escena, .estatico .drop__escena { position: relative; height: auto; }
+.sin-js .drop__leyenda, .estatico .drop__leyenda, .sin-js .contador, .estatico .contador { display: none; }
+@media (min-width: 900px) {
+  .drop__escena { padding-top: 5rem; }
+  .leyenda h3 { font-size: 1.75rem; }
+}
+
+/* ───────── Detalle ───────── */
+.detalle-foto { position: relative; overflow: hidden; height: 78svh; min-height: 420px; }
+.detalle-foto img { width: 100%; height: 118%; object-fit: cover; object-position: 62% 50%; will-change: transform; }
+.detalle-foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, var(--negro) 0%, rgba(20,20,20,0) 22%, rgba(20,20,20,0) 42%, rgba(20,20,20,.9) 76%, var(--negro) 100%); }
+.detalle-foto p {
+  position: absolute; z-index: 2; left: var(--margen); right: var(--margen); bottom: 2.5rem; margin: 0 auto;
+  max-width: 24ch; text-align: center; font-size: 1.375rem; line-height: 1.5;
+}
+@media (min-width: 900px) { .detalle-foto p { font-size: 1.625rem; } }
+
+/* ───────── Delivery Mixo ───────── */
+.delivery { display: grid; gap: 2.5rem; padding: 2rem var(--margen) 6rem; align-items: center; max-width: 76rem; margin: 0 auto; }
+.delivery__foto { position: relative; overflow: hidden; aspect-ratio: 4/5; }
+.delivery__foto img { width: 100%; height: 115%; object-fit: cover; will-change: transform; }
+.delivery__texto { text-align: center; }
+.delivery__texto .caps { margin: 0 0 1rem; font-size: .875rem; color: var(--oro-claro); }
+.delivery__texto h2 { font-size: clamp(2.75rem, 11vw, 4.5rem); }
+.delivery__texto p { margin: 1.5rem auto 0; max-width: 30ch; font-size: 1.1875rem; line-height: 1.65; }
+.delivery__texto p + p { margin-top: 1rem; }
+.delivery__texto .firma { font-style: italic; color: var(--oro-claro); }
+@media (min-width: 900px) {
+  .delivery { grid-template-columns: 5fr 6fr; gap: 5rem; }
+  .delivery__texto { text-align: left; }
+  .delivery__texto p { margin-left: 0; }
+}
+
+/* ───────── Pedido ───────── */
+.pedido { --marco-inset: 12px; position: relative; padding: 6rem var(--margen) 5rem; text-align: center; overflow: hidden; }
+.pedido__fondo { position: absolute; inset: 0; }
+.pedido__fondo img { width: 100%; height: 100%; object-fit: cover; opacity: .28; }
+.pedido__fondo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, var(--negro) 0%, rgba(20,20,20,.75) 40%, rgba(20,20,20,.75) 70%, var(--negro) 100%); }
+.pedido__caja { position: relative; z-index: 3; max-width: 34rem; margin: 0 auto; }
+.pedido h2 { font-size: clamp(2.75rem, 11vw, 4.5rem); }
+.pedido__bajada { margin: 1rem auto 0; max-width: 26ch; font-size: 1.25rem; line-height: 1.5; }
+.acciones { display: grid; gap: .875rem; margin: 1.75rem auto 0; max-width: 20rem; }
+.boton {
+  display: block; padding: 1.05rem 1.5rem; border: 1px solid var(--oro);
+  font-family: var(--caps); font-weight: 500; font-size: 1.125rem; letter-spacing: .08em;
+  text-decoration: none; color: var(--oro); transition: background-color .3s ease, color .3s ease, border-color .3s ease;
+}
+.boton--lleno { background: var(--oro); color: var(--negro); }
+.boton:hover { background: var(--oro-claro); border-color: var(--oro-claro); color: var(--negro); }
+.boton[hidden] { display: none; }
+
+.producto { margin: 2.25rem auto 0; max-width: 24rem; }
+.producto__foto { width: 100%; height: auto; aspect-ratio: 3/2; object-fit: cover; object-position: 50% 62%;
+  -webkit-mask-image: radial-gradient(ellipse 85% 80% at 50% 55%, #000 60%, transparent 100%); mask-image: radial-gradient(ellipse 85% 80% at 50% 55%, #000 60%, transparent 100%); }
+.producto h3 { margin: 1.25rem 0 0; font-family: var(--caps); font-weight: 500; font-size: 1.5rem; letter-spacing: .08em; color: var(--oro-claro); }
+.producto p { margin: .5rem auto 0; max-width: 28ch; font-size: 1.125rem; line-height: 1.55; }
+.producto .producto__precio { margin-top: 1rem; font-family: var(--caps); font-weight: 500; font-size: 1.75rem; letter-spacing: .06em; color: var(--crema); }
+.pedido .acciones { margin-top: 2rem; }
+
+/* ───────── Cierre ───────── */
+.cierre { padding: 5rem var(--margen) 4rem; text-align: center; }
+.cierre h2 { font-size: clamp(2.5rem, 10vw, 4rem); }
+.cierre__texto { margin: 1.25rem auto 0; max-width: 28ch; font-size: 1.125rem; line-height: 1.6; color: var(--crema-suave); }
+.cierre .boton { display: inline-block; margin-top: 2rem; }
+.pie { margin-top: 4.5rem; display: grid; justify-items: center; gap: 1.25rem; }
+.pie img { width: 72px; height: auto; opacity: .9; }
+.pie p { margin: 0; line-height: 1.7; color: var(--crema-suave); }
+
+/* ───────── Acceso fijo ───────── */
+.fijo {
+  position: fixed; z-index: 20; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom));
+  padding: .8rem 1.25rem; background: rgba(20,20,20,.84); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  border: 1px solid var(--oro); font-family: var(--caps); font-weight: 500; font-size: 1rem; letter-spacing: .06em;
+  color: var(--oro); text-decoration: none;
+  opacity: 0; transform: translateY(12px); pointer-events: none;
+  transition: opacity .5s var(--curva), transform .5s var(--curva), background-color .3s ease, color .3s ease;
+}
+.fijo--visible { opacity: 1; transform: none; pointer-events: auto; }
+.fijo:hover { background: var(--oro); color: var(--negro); }
+.sin-js .fijo { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .indicador { display: none; }
+  .js .entrada, .js .aparece, .js .apertura__foto img { opacity: 1; filter: none; transform: none; transition: none; }
+  .fijo { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<main id="pagina">
+
+  <header class="apertura marco-mixo">
+    <a class="volver" href="../">← Mixo</a>
+    <div class="apertura__foto"><img src="../media/drop-bolsa.jpg" width="1536" height="1024" alt="Bolsa negra de Mixo con el sello de la M y las letras en plata"></div>
+    <div class="apertura__texto">
+      <p class="apertura__numero caps entrada">Drop 01 · Edición limitada</p>
+      <h1 class="script entrada">The First Drop</h1>
+      <p class="apertura__bajada entrada">Los cuatro cócteles de Mixo, en un kilo para llevar a casa.</p>
+      <span class="indicador" aria-hidden="true"></span>
+    </div>
+  </header>
+
+  <section class="drop" id="drop" aria-labelledby="t-drop">
+    <div class="drop__escena">
+      <div class="drop__titulo">
+        <p class="caps">Lo que trae el drop</p>
+        <h2 class="script" id="t-drop">Uno por cada clásico</h2>
+      </div>
+
+      <div class="fila">
+        <figure class="frasco"><img src="../media/frasco-old-fashioned.png" width="247" height="330" alt="Frasco de Chocolate Old Fashioned, Whisky Ice Cream"></figure>
+        <figure class="frasco"><img src="../media/frasco-ddl.png" width="246" height="330" alt="Frasco de Dulce de Leche Reserve, Ron Ice Cream"></figure>
+        <figure class="frasco"><img src="../media/frasco-gimlet.png" width="244" height="330" alt="Frasco de Lemon Pie Gimlet, Gin Ice Cream"></figure>
+        <figure class="frasco"><img src="../media/frasco-berry.png" width="247" height="330" alt="Frasco de Berry Martini, Vodka Ice Cream"></figure>
+      </div>
+
+      <div class="drop__leyenda" aria-live="polite">
+        <div class="leyenda">
+          <h3>Chocolate Old Fashioned</h3>
+          <p class="destilado">Whisky Ice Cream</p>
+          <p class="detalle">Helado de chocolate amargo infusionado con whisky, con crocante de maní y almendras.</p>
+        </div>
+        <div class="leyenda">
+          <h3>Dulce de Leche Reserve</h3>
+          <p class="destilado">Ron Ice Cream</p>
+          <p class="detalle">Helado de dulce de leche artesanal infusionado con ron.</p>
+        </div>
+        <div class="leyenda">
+          <h3>Lemon Pie Gimlet</h3>
+          <p class="destilado">Gin Ice Cream</p>
+          <p class="detalle">Helado cremoso de limón infusionado con gin.</p>
+        </div>
+        <div class="leyenda">
+          <h3>Berry Martini</h3>
+          <p class="destilado">Vodka Ice Cream</p>
+          <p class="detalle">Helado de americana infusionado con vodka, con frutos rojos.</p>
+        </div>
+      </div>
+      <p class="contador" aria-hidden="true"><span id="contador">01</span> / 04</p>
+    </div>
+  </section>
+
+  <div class="detalle-foto">
+    <img src="../media/drop-frasco-detalle.jpg" width="1535" height="1024" alt="Detalle del frasco de Berry Martini con la tapa de madera" loading="lazy" data-parallax-img>
+    <p class="aparece">Cada frasco guarda un clásico de la barra, infusionado con su propio destilado.</p>
+  </div>
+
+  <section class="delivery" aria-labelledby="t-delivery">
+    <div class="delivery__foto aparece"><img src="../media/drop-bolsa-detalle.jpg" width="1400" height="1738" alt="Detalle de la bolsa Mixo, con el sello en relieve y las letras en plata" loading="lazy" data-parallax-img></div>
+    <div class="delivery__texto">
+      <p class="caps aparece">Delivery Mixo</p>
+      <h2 class="script aparece" id="t-delivery">Te lo llevamos nosotros</h2>
+      <p class="aparece">Cada drop se prepara por encargo y lo entregamos en mano, para que llegue como sale de la barra.</p>
+      <p class="firma aparece">Guada y Bauti</p>
+    </div>
+  </section>
+
+  <section class="pedido marco-mixo" id="pedido" aria-labelledby="t-pedido">
+    <div class="pedido__fondo"><img src="../media/drop-familia.jpg" alt="" loading="lazy"></div>
+    <div class="pedido__caja">
+      <h2 class="script" id="t-pedido">Pedí tu drop</h2>
+      <div class="producto">
+        <img class="producto__foto" src="../media/drop-familia.jpg" width="1535" height="1024" alt="Bolsa Mixo con los cuatro frascos del First Drop" loading="lazy">
+        <h3>La Bolsa Mixo</h3>
+        <p>Un cuarto kilo de cada uno de los cuatro sabores de la carta. Un kilo de Mixo, en su bolsa negra.</p>
+        <p class="producto__precio">$ 62.500</p>
+      </div>
+      <div class="acciones">
+        <a class="boton boton--lleno" data-tienda href="https://sucuchito.app/mixoicecream" target="_blank" rel="noopener">Pedir mi drop</a>
+        <a class="boton" href="https://wa.me/5493416054211?text=Hola%20Mixo%2C%20tengo%20una%20consulta%20por%20The%20First%20Drop." target="_blank" rel="noopener">Consultas por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="cierre" aria-labelledby="t-cierre">
+    <h2 class="script aparece" id="t-cierre">El primero de muchos</h2>
+    <p class="cierre__texto aparece">Y si lo querés en tu evento, la barra de Mixo va con vos.</p>
+    <a class="boton aparece" href="../">Mixo para tu evento</a>
+    <footer class="pie">
+      <img src="../media/isologo.png" width="611" height="700" alt="Isologo de Mixo">
+      <p>Helados de autor infusionados. 5% Vol.<br>Exclusivo para mayores de 18 años.</p>
+    </footer>
+  </section>
+
+</main>
+
+<a class="fijo" id="fijo" href="#pedido">Pedir mi drop</a>
+
+<script>
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var pagina = document.getElementById('pagina');
+  requestAnimationFrame(function () { pagina.classList.add('listo'); });
+
+  /* ── Link a la tienda (un solo lugar para cambiarlo) ── */
+  var TIENDA = 'https://sucuchito.app/mixoicecream';
+  document.querySelectorAll('[data-tienda]').forEach(function (a) { a.href = TIENDA; });
+
+  /* ── Apariciones ── */
+  var aparece = document.querySelectorAll('.aparece');
+  if ('IntersectionObserver' in window && !reduce) {
+    var ioA = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visto'); ioA.unobserve(e.target); } });
+    }, { threshold: 0.2 });
+    aparece.forEach(function (el) { ioA.observe(el); });
+  } else { aparece.forEach(function (el) { el.classList.add('visto'); }); }
+
+  /* ── El drop: cada frasco cae a medida que bajás ── */
+  var drop = document.getElementById('drop');
+  var frascos = drop.querySelectorAll('.frasco');
+  var leyendas = drop.querySelectorAll('.leyenda');
+  var contador = document.getElementById('contador');
+  if (reduce) {
+    document.documentElement.classList.add('estatico');
+    frascos.forEach(function (f) { f.classList.add('cayo'); });
+  }
+  var actual = -1;
+  function pasoDrop() {
+    var r = drop.getBoundingClientRect();
+    var recorrido = drop.offsetHeight - window.innerHeight;
+    var p = Math.min(Math.max(-r.top / recorrido, 0), 1);
+    var n = r.top > window.innerHeight * 0.35 ? -1 : Math.min(3, Math.floor(p * 4.4));
+    if (n === actual) return;
+    actual = n;
+    frascos.forEach(function (f, i) {
+      if (i <= n) { f.classList.remove('atras'); f.classList.add('cayo'); }
+      else if (f.classList.contains('cayo')) { f.classList.remove('cayo'); f.classList.add('atras'); }
+    });
+    leyendas.forEach(function (l, i) { l.classList.toggle('activa', i === n); });
+    if (n >= 0) contador.textContent = '0' + (n + 1);
+  }
+
+  /* ── Parallax suave en fotos ── */
+  var fotos = document.querySelectorAll('[data-parallax-img]');
+  function paralaje() {
+    var h = window.innerHeight;
+    fotos.forEach(function (img) {
+      var r = img.parentNode.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > h) return;
+      var c = (r.top + r.height / 2 - h / 2) / h;
+      img.style.transform = 'translate3d(0,' + (-8 + c * -8).toFixed(2) + '%,0)';
+    });
+  }
+
+  /* ── Acceso fijo ── */
+  var fijo = document.getElementById('fijo');
+  var apertura = document.querySelector('.apertura');
+  var pedido = document.getElementById('pedido');
+  if ('IntersectionObserver' in window) {
+    var vis = {};
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { vis[e.target === apertura ? 'a' : e.target === drop ? 'd' : 'p'] = e.isIntersecting; });
+      fijo.classList.toggle('fijo--visible', !vis.a && !vis.p && !vis.d);
+    }, { threshold: 0.02 });
+    io.observe(apertura); io.observe(pedido); io.observe(drop);
+  }
+
+  var pendiente = false;
+  function alScroll() {
+    if (pendiente) return; pendiente = true;
+    requestAnimationFrame(function () { pendiente = false; if (!reduce) { pasoDrop(); paralaje(); } });
+  }
+  window.addEventListener('scroll', alScroll, { passive: true });
+  window.addEventListener('resize', alScroll);
+  alScroll();
+})();
+</script>
+</body>
+</html>

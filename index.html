@@ -619,17 +619,19 @@ a { color: inherit; }
 }
 
 @media (max-width: 899px) {
-  /* En celu el drop va como una franja de texto, sin foto, para no cargar después de la galería */
-  .teaser { display: block; margin: 0 var(--margen); padding: 3.25rem 0 3.5rem; border: 0; text-align: center; }
-  .teaser::before, .teaser::after { content: ""; display: block; width: 3.5rem; height: 1px; margin: 0 auto; background: var(--oro); opacity: .7; }
-  .teaser::after { margin-top: 2.75rem; }
+  /* En celu: franja liviana con brillo dorado y la fila de frascos chica */
+  .teaser { display: block; padding: 3.5rem var(--margen) 3.75rem; border: 0; text-align: center;
+    background: radial-gradient(ellipse 80% 55% at 50% 42%, rgba(194,158,98,.13), rgba(20,20,20,0) 70%); }
   .teaser__foto { display: none; }
-  .teaser__texto { margin: 2.5rem 0 0; padding: 0; }
+  .teaser__texto { margin: 0; padding: 0; }
+  .teaser__numero { font-size: .75rem; }
   .teaser h2 { font-size: 3.25rem; }
-  .teaser__bajada { font-size: 1.0625rem; color: var(--crema-suave); }
+  .teaser__bajada { display: none; }
+  .teaser__fila { display: block; width: min(86%, 22rem); height: auto; margin: 1.5rem auto 0;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent), linear-gradient(180deg, transparent, #000 22%, #000 78%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent), linear-gradient(180deg, transparent, #000 22%, #000 78%, transparent); mask-composite: intersect; }
   .teaser .boton { margin-top: 1.5rem; padding: .8rem 1.4rem; font-size: 1rem; }
 }
-
+@media (min-width: 900px) { .teaser__fila { display: none; } }
 /* ───────── Acceso fijo ───────── */
 .fijo {
   position: fixed; z-index: 20;
@@ -852,6 +854,7 @@ a { color: inherit; }
     <div class="teaser__texto">
       <p class="teaser__numero">Drop 01 · Edición limitada</p>
       <h2 class="script" id="t-teaser">The First Drop</h2>
+      <img class="teaser__fila" src="media/drop-frascos-fila.jpg" width="2110" height="720" alt="" loading="lazy">
       <p class="teaser__bajada">Los cuatro cócteles de Mixo, en un kilo para llevar a casa.</p>
       <span class="boton">Descubrir el drop</span>
     </div>
